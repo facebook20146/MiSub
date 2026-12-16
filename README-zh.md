@@ -397,6 +397,10 @@ MiSub 提供 `/cron` 接口用于外部定时服务触发订阅刷新，适合 C
 - **推荐方式**：如果定时服务支持自定义 Header，建议请求 `/cron` 并设置 Bearer Token Header，避免密钥出现在 URL、浏览器历史或第三方访问日志中。
 - **安全提示**：不要公开分享带 `secret` 的 Cron 链接；如果怀疑泄露，请在后台重置 Cron 密钥后更新外部定时任务。
 
+### 自动导入日本优选节点
+
+如果希望每天自动把 Cloudflare 日本优选节点加入 MiSub，可按[自动导入日本优选节点指南](docs/jp-cloudflare-auto-import.md)配置 GitHub Actions Secrets。工作流每天北京时间 16:17 检查当天结果，跳过重复 IP 和端口，并最多导入速度排名靠前的 3 个节点。
+
 ### 🛰️ 代理抓取 (Vercel)
 
 如果由于网络限制导致订阅内容抓取失败，可以额外部署一个用于抓取转发的 Edge Functions 代理：
@@ -433,6 +437,7 @@ MiSub 提供 `/cron` 接口用于外部定时服务触发订阅刷新，适合 C
 
 ## 📚 文档索引
 
+- [日本优选节点自动导入](docs/jp-cloudflare-auto-import.md)
 - [External API 使用说明](docs/external-management-api-usage.md)
 - [External API 接口总览](docs/external-management-api.md)
 - [External API OpenAPI 规范](docs/external-management-api.openapi.yaml)

@@ -1,0 +1,8 @@
+使用方法：
+1. 解压此 ZIP 到一个临时目录。
+2. 在 GitHub 仓库 facebook20146/MiSub 的 main 分支页面点击 Add file → Upload files。
+3. 将解压出来的文件和目录内容拖入上传区域，保留 .github、docs、scripts、tests 的目录结构。
+4. README-zh.md 是完整更新后的文件，用它替换仓库中的同名文件。
+5. 提交到新分支并创建 Pull Request，或在允许的情况下直接提交到 main。
+
+注意：不要把 VLESS 链接、API Token 写入源码文件。它们应在 GitHub 仓库 Settings → Secrets and variables → Actions 中设置。
