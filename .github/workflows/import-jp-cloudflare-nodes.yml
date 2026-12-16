@@ -1,0 +1,36 @@
+name: Import Japan Cloudflare nodes
+
+on:
+  schedule:
+    # 源站优选结果最后一轮约在北京时间 13:01 更新；16:17 检查当天稳定结果。
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: import-jp-cloudflare-nodes
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TZ: Asia/Shanghai
+      MISUB_BASE_URL: ${{ secrets.MISUB_BASE_URL }}
+      MISUB_API_TOKEN: ${{ secrets.MISUB_API_TOKEN }}
+      MISUB_PROFILE_ID: ${{ secrets.MISUB_PROFILE_ID }}
+      VLESS_TEMPLATE: ${{ secrets.VLESS_TEMPLATE }}
+    steps:
+      - name: Check out fork
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Import up to three unique Japan nodes
+        run: node scripts/import-jp-cloudflare-nodes.mjs
