@@ -2,8 +2,8 @@ name: Import Japan Cloudflare nodes
 
 on:
   schedule:
-    # 源站优选结果最后一轮约在北京时间 13:01 更新；16:17 检查当天稳定结果。
-    - cron: "17 8 * * *"
+    # 源站优选结果最后一轮约在北京时间 13:01 更新；20:17 检查当天稳定结果。
+    - cron: "17 12 * * *"
   workflow_dispatch:
 
 permissions:
